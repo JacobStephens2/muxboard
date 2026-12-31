@@ -26,7 +26,13 @@ classifiers = [
 ]
 dependencies = [
     "Flask>=2.3",
-    "flask-sock>=0.7",
+    # flask-sock 1.0.1 and simple-websocket 1.3.0/1.3.1 evaluate `X | Y`
+    # annotations at runtime but still declare Requires-Python >=3.6. Pip on
+    # 3.9 selects those releases and `import flask_sock` raises TypeError.
+    # flask-sock 1.0.2 and simple-websocket 1.3.2 correctly require >=3.10.
+    "flask-sock>=0.7,<1.0.1; python_version < '3.10'",
+    "flask-sock>=0.7; python_version >= '3.10'",
+    "simple-websocket>=1.2.1,<1.3.0; python_version < '3.10'",
 ]
 
 [project.optional-dependencies]
